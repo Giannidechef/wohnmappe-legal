@@ -1,0 +1,60 @@
+/* Wohnmappe pages: the app's look. A grey board, white sheets, ink text, one blue for actions, the green of the stamp. */
+:root {
+  --board: #E4E6EA;
+  --sheet: #FFFFFF;
+  --rule: rgba(21, 23, 26, .14);
+  --ink: #15171A;
+  --soft: #555A63;
+  --action: #2F4FD0;
+  --on-action: #FFFFFF;
+  --ready: #187537;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --board: #17181B;
+    --sheet: #26282C;
+    --rule: rgba(241, 242, 244, .14);
+    --ink: #F1F2F4;
+    --soft: #A4A9B3;
+    --action: #8EA4FF;
+    --on-action: #0F1113;
+    --ready: #4CD17A;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--board);
+  color: var(--ink);
+  font: 400 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; }
+
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+header .icon { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule), 0 8px 24px rgba(0, 0, 0, .12); }
+.brand { font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
+.lang { margin-left: auto; font-size: 15px; }
+
+h1 { font-weight: 800; font-size: clamp(34px, 7vw, 46px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 16px; }
+h1 + p { font-size: 18px; color: var(--soft); margin: 0 0 8px; }
+h2 { font-weight: 700; font-size: 21px; letter-spacing: -.01em; margin: 44px 0 12px; }
+p, li { color: var(--soft); }
+p { margin: 0 0 14px; }
+strong { color: var(--ink); font-weight: 600; }
+a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.faq { display: grid; gap: 10px; }
+.faq p, li { margin: 0; padding: 16px 20px; background: var(--sheet); border-radius: 14px; }
+.faq p strong { display: block; margin-bottom: 4px; }
+ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 10px; }
+
+/* The stamp: the one statement that matters most on the page. */
+.card { margin: 28px 0; padding: 18px 22px; border-radius: 10px; border: 3px solid var(--ready); color: var(--ink); background: var(--sheet); }
+.card strong { color: var(--ready); }
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--soft); }
+footer a { color: var(--soft); }
+@media (max-width: 480px) { main { padding-top: 36px; } header { margin-bottom: 28px; } }
